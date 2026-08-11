@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Product</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container form-container">
+
+    <h1>Edit Product</h1>
+
+    <form method="POST">
+
+        <label>Product Name</label>
+        <input type="text"
+               name="name"
+               value="{{ product.name }}"
+               required>
+
+        <label>Category</label>
+        <input type="text"
+               name="category"
+               value="{{ product.category }}"
+               required>
+
+        <label>Price</label>
+        <input type="number"
+               name="price"
+               step="0.01"
+               min="0"
+               value="{{ product.price }}"
+               required>
+
+        <label>Minimum Stock Level</label>
+        <input type="number"
+               name="minimum_stock"
+               min="0"
+               value="{{ product.minimum_stock }}"
+               required>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <br>
+
+    <a href="/products">← Back to Products</a>
+
+</div>
+
+</body>
+</html>

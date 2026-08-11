@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Stock Management System</h1>
+            <p>Inventory management dashboard</p>
+        </div>
+
+        <a href="/add" class="button">+ Add Product</a>
+    </header>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Products</h3>
+            <strong>{{ total_products }}</strong>
+        </div>
+
+        <div class="card">
+            <h3>Total Stock</h3>
+            <strong>{{ total_stock }}</strong>
+        </div>
+
+        <div class="card">
+            <h3>Inventory Value</h3>
+            <strong>₹{{ "%.2f"|format(inventory_value) }}</strong>
+        </div>
+
+        <div class="card warning">
+            <h3>Low Stock</h3>
+            <strong>{{ low_stock }}</strong>
+        </div>
+
+    </div>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/products">Products</a>
+        <a href="/transactions">Transactions</a>
+    </nav>
+
+    <h2>Recent Products</h2>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Status</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>₹{{ "%.2f"|format(product.price) }}</td>
+
+            <td>
+                {% if product.quantity <= product.minimum_stock %}
+                    <span class="low">Low Stock</span>
+                {% else %}
+                    <span class="good">In Stock</span>
+                {% endif %}
+            </td>
+        </tr>
+
+        {% else %}
+        <tr>
+            <td colspan="5">No products available.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

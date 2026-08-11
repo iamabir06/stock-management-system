@@ -1,0 +1,181 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 35px;
+    color: #1f2937;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #6b7280;
+}
+
+.button,
+button {
+    background: #2563eb;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    opacity: 0.9;
+}
+
+nav {
+    margin: 20px 0;
+    padding: 12px;
+    background: #f1f5f9;
+    border-radius: 7px;
+}
+
+nav a {
+    margin-right: 20px;
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 4px solid #2563eb;
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #64748b;
+}
+
+.card strong {
+    font-size: 25px;
+}
+
+.warning {
+    border-left-color: #dc2626;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+th {
+    background: #f8fafc;
+}
+
+.low {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.good {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.delete {
+    color: #dc2626;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 450px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.search {
+    flex-direction: row;
+    max-width: none;
+}
+
+.search input {
+    flex: 1;
+}
+
+.stock-form {
+    display: inline-flex;
+    flex-direction: row;
+    width: auto;
+    margin: 2px;
+}
+
+.stock-form input {
+    width: 65px;
+    padding: 6px;
+}
+
+.stock-form button {
+    padding: 6px 10px;
+}
+
+.form-container {
+    max-width: 600px;
+}
+
+@media (max-width: 800px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}

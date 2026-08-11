@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Products</h1>
+            <p>Manage your inventory</p>
+        </div>
+
+        <a href="/add" class="button">+ Add Product</a>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/products">Products</a>
+        <a href="/transactions">Transactions</a>
+    </nav>
+
+    <form class="search" method="GET">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search product or category..."
+            value="{{ search }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <table>
+
+        <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Stock</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for product in products %}
+
+        <tr>
+
+            <td>{{ product.name }}</td>
+
+            <td>{{ product.category }}</td>
+
+            <td>{{ product.quantity }}</td>
+
+            <td>₹{{ "%.2f"|format(product.price) }}</td>
+
+            <td>
+                {% if product.quantity <= product.minimum_stock %}
+                    <span class="low">Low Stock</span>
+                {% else %}
+                    <span class="good">In Stock</span>
+                {% endif %}
+            </td>
+
+            <td>
+
+                <form class="stock-form" method="POST"
+                      action="/stock/{{ product.id }}/in">
+
+                    <input type="number"
+                           name="quantity"
+                           min="1"
+                           placeholder="Qty"
+                           required>
+
+                    <button type="submit">+</button>
+
+                </form>
+
+                <form class="stock-form" method="POST"
+                      action="/stock/{{ product.id }}/out">
+
+                    <input type="number"
+                           name="quantity"
+                           min="1"
+                           placeholder="Qty"
+                           required>
+
+                    <button type="submit">−</button>
+
+                </form>
+
+            </td>
+
+            <td>
+                <a href="/edit/{{ product.id }}">Edit</a>
+                |
+                <a href="/delete/{{ product.id }}"
+                   class="delete"
+                   onclick="return confirm('Delete this product?')">
+                    Delete
+                </a>
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="7">No products found.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

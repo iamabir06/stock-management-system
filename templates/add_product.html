@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container form-container">
+
+    <h1>Add Product</h1>
+
+    <form method="POST">
+
+        <label>Product Name</label>
+        <input type="text" name="name" required>
+
+        <label>Category</label>
+        <input type="text" name="category" required>
+
+        <label>Initial Quantity</label>
+        <input type="number" name="quantity" min="0" required>
+
+        <label>Price</label>
+        <input type="number" name="price" step="0.01" min="0" required>
+
+        <label>Minimum Stock Level</label>
+        <input type="number" name="minimum_stock" min="0" value="5" required>
+
+        <button type="submit">Add Product</button>
+
+    </form>
+
+    <br>
+
+    <a href="/products">← Back to Products</a>
+
+</div>
+
+</body>
+</html>
